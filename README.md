@@ -67,3 +67,10 @@ Coordination avec l'agenda utile mais optionnelle :
 
 - Mise en place pour un utilisateur : quelques minutes d'autorisation, aucun coût si les quotas gratuits des API Google/Microsoft suffisent.
 - Développement restant : tableau de suivi, génération de brouillons, veille boîte mail et détection des réponses automatiques, notifications administrateurs, connexion agenda optionnelle.
+
+## Synchronisation agenda des envois programmés
+
+- À l'installation, l'outil demande l'autorisation de synchronisation avec l'agenda de l'utilisateur (Google Agenda ou Outlook Calendar, selon le fournisseur).
+- Chaque envoi et chaque relance programmés créent automatiquement un événement dans l'agenda : projet, phase, destinataire, type de relance, jour et heure d'envoi prévus. L'utilisateur voit donc dans son agenda quand ça part et à quelle heure.
+- Toute modification se répercute : reprogrammation après réponse automatique d'absence (retour + 3 jours), annulation si le destinataire répond, déplacement manuel par l'administrateur. L'événement d'agenda est mis à jour ou supprimé en conséquence, jamais de doublon.
+- Un agenda dédié « Relances » est recommandé, pour afficher ou masquer ces événements sans polluer l'agenda principal.
