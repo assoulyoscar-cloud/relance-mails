@@ -37,3 +37,10 @@ Spécification et modèles de mails validés le 2026-12-16. Code à construire :
 - Détection des réponses automatiques d'absence (« actuellement en congé, je prendrai connaissance de votre message à mon retour le… ») et extraction de la date de retour annoncée.
 - La relance suivante est automatiquement reprogrammée en tenant compte de cette date de retour : si aucun retour n'arrive dans les trois jours suivant le retour annoncé, la relance se déclenche à ce moment-là, pas avant.
 - Une vraie réponse du destinataire arrête la séquence immédiatement.
+
+## Tableau récapitulatif et validation par les administrateurs
+
+- Un tableau récapitulatif type Google Sheets suit chaque relance : projet, phase, destinataire, demande, dates d'envoi, nombre de relances, réponses reçues, prochaine échéance, statut.
+- Les administrateurs du projet (les personnes créées sur le projet, par exemple deux) reçoivent un mail récapitulatif à chaque étape : relance envoyée, réponse reçue, relance à venir.
+- Avant chaque envoi programmé, un mail d'anticipation prévient les administrateurs, par exemple : « Nous avons reçu un mail. Une relance est prévue demain à 10 heures. » En cas de doute, l'administrateur relit, personnalise ou modifie avant l'envoi.
+- Les relances ne partent donc jamais sans possibilité de contrôle humain préalable.
