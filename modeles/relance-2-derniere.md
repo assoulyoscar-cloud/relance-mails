@@ -10,3 +10,6 @@ Merci de revenir vers nous dans les plus brefs délais.
 
 Bien cordialement,
 [Signature]
+
+---
+Mail automatique de relance. Si vous n'êtes pas le destinataire de ce message, merci de revenir vers [expéditeur] ou [administrateurs].

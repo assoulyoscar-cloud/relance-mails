@@ -85,3 +85,10 @@ Coordination avec l'agenda utile mais optionnelle :
 
 - Avant chaque envoi, un mail automatique arrive dans la boîte de l'expéditeur et des administrateurs : « Le mail de relance est prévu à telle date, à telle heure, pour tel destinataire. »
 - Depuis cette notification, l'expéditeur peut relire le brouillon, le modifier, le reporter ou l'annuler avant l'envoi.
+
+## Garde-fous avant et après envoi
+
+- **Mention dans le mail envoyé** : chaque relance précise qu'il s'agit d'un mail automatique, et que si le destinataire n'est pas le bon, merci de revenir vers les personnes désignées (expéditeur et administrateurs).
+- **Contrôle avant envoi** : si une information manque ou semble douteuse (phase absente, date incohérente, destinataire incertain, variable non remplie), le mail ne part pas. Un mail d'alerte est envoyé à l'expéditeur en précisant le problème potentiel à corriger.
+- **Pièces jointes** : possibilité de préciser si des pièces jointes sont attendues ou ont été reçues, même sans réponse écrite, et de les signaler dans le tableau de suivi.
+- **Réponse d'un tiers** : si, dans la même conversation, c'est un autre intervenant qui répond, une personne absente de la liste des échanges (assistant, collègue, remplaçant), l'outil le détecte et prévient l'expéditeur : mail bien reçu, à vérifier par un humain pour confirmer que c'est bien la réponse attendue, avant d'arrêter la séquence.

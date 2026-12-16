@@ -14,3 +14,6 @@ Je reste à votre disposition si un point doit être clarifié.
 
 Bien cordialement,
 [Signature]
+
+---
+Mail automatique de relance. Si vous n'êtes pas le destinataire de ce message, merci de revenir vers [expéditeur] ou [administrateurs].
