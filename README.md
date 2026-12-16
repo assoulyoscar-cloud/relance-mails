@@ -92,3 +92,14 @@ Coordination avec l'agenda utile mais optionnelle :
 - **Contrôle avant envoi** : si une information manque ou semble douteuse (phase absente, date incohérente, destinataire incertain, variable non remplie), le mail ne part pas. Un mail d'alerte est envoyé à l'expéditeur en précisant le problème potentiel à corriger.
 - **Pièces jointes** : possibilité de préciser si des pièces jointes sont attendues ou ont été reçues, même sans réponse écrite, et de les signaler dans le tableau de suivi.
 - **Réponse d'un tiers** : si, dans la même conversation, c'est un autre intervenant qui répond, une personne absente de la liste des échanges (assistant, collègue, remplaçant), l'outil le détecte et prévient l'expéditeur : mail bien reçu, à vérifier par un humain pour confirmer que c'est bien la réponse attendue, avant d'arrêter la séquence.
+
+## Vérification et tests
+
+- Tests automatisés sur des cas simulés, sans vrais mails : informations contradictoires ou manquantes (phase absente, date incohérente) qui doivent bloquer l'envoi et déclencher l'alerte ; réponse automatique d'absence qui doit reprogrammer à retour + 3 jours ; réponse d'un intervenant tiers qui doit alerter sans arrêter la séquence ; vraie réponse qui doit tout arrêter.
+- Test de bout en bout sur une boîte mail de test dédiée, jamais sur des destinataires réels.
+- Chaque règle de cette spécification correspond à au moins un test.
+
+## Hébergement
+
+- Le dépôt GitHub héberge le code : les gens peuvent le consulter, le mettre en favori, le copier et l'installer chez eux. Aucun site internet n'est nécessaire pour ça.
+- Pour faire tourner l'outil (veille de la boîte mail, envois programmés, notifications), il faut un hébergement qui exécute le backend en continu, par exemple Vercel pour le frontend et un service backend type Render, comme StockPredi et MOE Copilot. Chaque utilisateur héberge sa propre instance avec ses propres autorisations.
