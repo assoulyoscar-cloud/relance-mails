@@ -1,36 +1,39 @@
 # Relance Mails
 
-Outil de configuration et de suivi des relances par mail pour les chantiers paysage et espaces verts.
+Outil de suivi et de génération de relances par mail pour les chantiers paysage et VRD, par Oscar Assouly.
 
----
+## Principe
 
-## À quoi ça sert
+Un moteur commun, des profils métier interchangeables. Les phases de mission sont les mêmes en paysage et en VRD : **AVP, PRO, VISA, DET, AOR**. Seuls les libellés de lots, les intervenants types et les modèles de mails changent selon le profil (paysage, VRD / data center). Un nouveau contexte = un nouveau profil, sans toucher au moteur.
 
-Gérer les relances chantier est chronophage et souvent oublié. Cet outil permet de :
+## Règles de relance (validées le 2026-12-16)
 
-- Configurer des séquences de relance par phase de chantier (EXE, OPR, AOR…)
-- Personnaliser les mails par intervenant (entreprise, BET, architecte)
-- Suivre l'état des relances en cours sur plusieurs projets simultanés
-- Générer des mails pré-remplis avec les variables du projet
+- **Deux relances maximum**, jamais plus. La relance n'est jamais le premier mail : elle suppose une demande initiale déjà envoyée.
+- **Relance 1, courtoise** : rappel de la demande initiale, récapitulatif de ce qui a été envoyé et de ce qui est attendu.
+- **Relance 2, deuxième et dernière relance, allégée** : simple constat sans retour, demande de revenir dans les plus brefs délais. Pas de mention du planning ni d'appel du directeur dans le mail.
+- **Après deux relances sans réponse** : arrêt automatique de la séquence et vérification humaine. Le code doit contrôler si le destinataire a répondu, y compris les réponses automatiques d'absence, avant toute nouvelle action.
+- **Jamais d'envoi automatique** : l'outil génère des brouillons, relus et envoyés par l'utilisateur.
 
----
+## Structure du dépôt
 
-## Pour qui
-
-Chargés de projets MOE · Conducteurs de travaux · Agences paysage · Bureaux d'études VRD
-
----
+- `frontend/` : tableau de suivi des relances, génération des brouillons.
+- `backend/` : logique de séquence, contrôle des réponses, profils métier.
+- `modeles/` : les deux tonalités de mail, avec variables.
+- `exemples/` : exemples anonymisés uniquement.
 
 ## Statut
 
-🟡 MVP en cours de développement
+Spécification et modèles de mails validés le 2026-12-16. Code à construire : tableau de suivi, génération de brouillons, détection des réponses et réponses automatiques.
 
----
+## Règles
 
-## Stack
+- Aucune donnée client réelle dans ce dépôt public : exemples anonymisés ou fictifs uniquement.
+- Aucune clé API dans le code : variables d'environnement uniquement.
+- Relecture humaine systématique avant envoi.
 
-Interface web · Automatisation · IA appliquée au process chantier
+## Veille de la boîte mail et anticipation des envois
 
----
-
-*Projet développé par [Oscar Assouly](https://github.com/assoulyoscar-cloud) — Paysagiste MOE · IA appliquée au BTP*
+- Veille constante de la boîte mail pour détecter les réponses aux demandes et relances en cours.
+- Détection des réponses automatiques d'absence (« actuellement en congé, je prendrai connaissance de votre message à mon retour le… ») et extraction de la date de retour annoncée.
+- La relance suivante est automatiquement reprogrammée en tenant compte de cette date de retour : si aucun retour n'arrive dans les trois jours suivant le retour annoncé, la relance se déclenche à ce moment-là, pas avant.
+- Une vraie réponse du destinataire arrête la séquence immédiatement.
