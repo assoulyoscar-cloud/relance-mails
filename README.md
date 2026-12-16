@@ -44,3 +44,26 @@ Spécification et modèles de mails validés le 2026-12-16. Code à construire :
 - Les administrateurs du projet (les personnes créées sur le projet, par exemple deux) reçoivent un mail récapitulatif à chaque étape : relance envoyée, réponse reçue, relance à venir.
 - Avant chaque envoi programmé, un mail d'anticipation prévient les administrateurs, par exemple : « Nous avons reçu un mail. Une relance est prévue demain à 10 heures. » En cas de doute, l'administrateur relit, personnalise ou modifie avant l'envoi.
 - Les relances ne partent donc jamais sans possibilité de contrôle humain préalable.
+
+## Boîtes mail compatibles et activation
+
+L'outil se connecte au fournisseur de messagerie, pas au logiciel de lecture :
+
+- **Gmail / Google Workspace** : connexion par autorisation Google (OAuth), lecture des réponses, création de brouillons, envoi après validation.
+- **Outlook / Microsoft 365** : connexion par autorisation Microsoft (OAuth), mêmes fonctions. C'est le cas le plus fréquent en bureau d'études et en entreprise.
+- **Apple Mail** : c'est un logiciel de lecture, pas un fournisseur. Si la boîte derrière est iCloud, Gmail ou Microsoft 365, l'outil se connecte à ce fournisseur ; Apple Mail continue d'afficher les mails normalement. iCloud seul est le cas le plus limité (pas d'API riche, accès IMAP avec mot de passe d'application).
+- **Autres fournisseurs** : accès IMAP générique possible, plus limité, à traiter au cas par cas.
+
+Activation par l'utilisateur : ouvrir l'outil, choisir son fournisseur, autoriser l'accès sur la page officielle Google ou Microsoft, choisir les administrateurs du projet. Aucun mot de passe n'est saisi dans l'outil ni stocké dans le code.
+
+## Agenda
+
+Coordination avec l'agenda utile mais optionnelle :
+- Google Agenda ou Outlook Calendar, selon le fournisseur choisi.
+- Usages : échéances de relance visibles dans l'agenda, date de prochaine réunion issue du compte rendu, blocage des envois les jours fériés et pendant les congés de l'expéditeur.
+- Sans agenda, l'outil fonctionne avec ses propres dates dans le tableau de suivi.
+
+## Quantification
+
+- Mise en place pour un utilisateur : quelques minutes d'autorisation, aucun coût si les quotas gratuits des API Google/Microsoft suffisent.
+- Développement restant : tableau de suivi, génération de brouillons, veille boîte mail et détection des réponses automatiques, notifications administrateurs, connexion agenda optionnelle.
