@@ -74,3 +74,14 @@ Coordination avec l'agenda utile mais optionnelle :
 - Chaque envoi et chaque relance programmés créent automatiquement un événement dans l'agenda : projet, phase, destinataire, type de relance, jour et heure d'envoi prévus. L'utilisateur voit donc dans son agenda quand ça part et à quelle heure.
 - Toute modification se répercute : reprogrammation après réponse automatique d'absence (retour + 3 jours), annulation si le destinataire répond, déplacement manuel par l'administrateur. L'événement d'agenda est mis à jour ou supprimé en conséquence, jamais de doublon.
 - Un agenda dédié « Relances » est recommandé, pour afficher ou masquer ces événements sans polluer l'agenda principal.
+
+## Personnalisation dès le départ
+
+- Page de configuration à l'installation : fournisseur de messagerie, administrateurs, jours et heures sans envoi, signature.
+- Modèles de mails personnalisables par client : phases, dates, noms de clients et de projets, intervenants et destinataires précis, le tout en variables remplies automatiquement depuis le tableau de suivi.
+- Chaque client ou contexte peut avoir ses modèles types, anticipés une fois, réutilisés ensuite sans réécriture.
+
+## Notification automatique à l'expéditeur
+
+- Avant chaque envoi, un mail automatique arrive dans la boîte de l'expéditeur et des administrateurs : « Le mail de relance est prévu à telle date, à telle heure, pour tel destinataire. »
+- Depuis cette notification, l'expéditeur peut relire le brouillon, le modifier, le reporter ou l'annuler avant l'envoi.
